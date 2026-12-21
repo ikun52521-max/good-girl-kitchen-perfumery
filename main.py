@@ -1,6 +1,8 @@
-import os
+"""Kitchen perfumery recipe, written to /output/entry.txt."""
 
-TEXT = """Good Girl, Inspired - 30g kitchen perfume (not affiliated)
+from pathlib import Path
+
+RECIPE = """Good Girl, Inspired - 30g kitchen perfume (not affiliated)
 Use cosmetic-grade fragrance oils/extracts only; weigh on 0.01g scale.
 Fragrance (5.4g, 18%): almond 0.5g, coffee 0.6g, tuberose 1.0g, jasmine sambac 1.0g, tonka bean 0.9g, cacao 0.6g, vanilla 0.8g.
 Base: perfumer's alcohol 23.1g, dipropylene glycol 1.5g.
@@ -11,12 +13,13 @@ Safety: patch-test a drop on inner elbow, wait 24h; stop if red/itchy. External 
 """
 
 
-def main():
-    assert 1 <= len(TEXT) <= 1000, len(TEXT)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+def serve() -> None:
+    if not 1 <= len(RECIPE) <= 1000:
+        raise ValueError(f"recipe is {len(RECIPE)} characters, over the 1000 cap")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(RECIPE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    serve()
